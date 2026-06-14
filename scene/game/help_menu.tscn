@@ -55,20 +55,22 @@ scale = Vector2(1.40625, 1.32813)
 texture = ExtResource("5_l1fky")
 
 [node name="Label" type="Label" parent="."]
-offset_left = 39.0
-offset_top = 103.0
-offset_right = 126.0
-offset_bottom = 136.0
+offset_left = 37.0
+offset_top = 107.0
+offset_right = 130.0
+offset_bottom = 140.0
 text = "Progressbar 95 Shooter  is a shooter 
 game. Your local goal is to shot and
 kill ennemies.
  "
 label_settings = SubResource("LabelSettings_tor7b")
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Label2" type="Label" parent="."]
-offset_left = 55.0
+offset_left = 37.0
 offset_top = 153.0
-offset_right = 110.0
+offset_right = 127.0
 offset_bottom = 172.0
 text = "Z, S, A, D for move
 Space for shot"

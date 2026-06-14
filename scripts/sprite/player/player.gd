@@ -10,15 +10,14 @@ signal killed
 
 var bullet_scene = preload("res://scene/bullet/bullet.tscn")
 
-
 func _process(delta):
-	if Input.is_action_just_pressed("shot"):
+	if Input.is_action_just_pressed("shoot"):
 		shoot() 
 		shot_sfx.play()
 
 func _physics_process(delta):
 	var input_direction = Input.get_vector("left", "right", "up", "down")
-	velocity = input_direction *   speed
+	velocity = input_direction * speed
 	move_and_slide()
 		
 func shoot():

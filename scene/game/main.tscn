@@ -97,15 +97,16 @@ scale = Vector2(0.3, 0.3)
 texture_normal = ExtResource("5_u7c1l")
 texture_pressed = ExtResource("9_7w5gk")
 
-[node name="MusicButton" type="TextureButton" parent="Control"]
+[node name="VolumeButton" type="TextureButton" parent="Control"]
 layout_mode = 0
 offset_left = 12.0
 offset_top = 11.0
 offset_right = 44.0
 offset_bottom = 43.0
 scale = Vector2(0.3, 0.3)
+toggle_mode = true
 texture_normal = ExtResource("15_oy2j2")
-texture_disabled = ExtResource("16_suuuy")
+texture_pressed = ExtResource("16_suuuy")
 
 [node name="EnemySpawnTimer" type="Timer" parent="."]
 wait_time = 0.5
@@ -131,7 +132,7 @@ visible = false
 
 [node name="Crt1" type="Sprite2D" parent="."]
 position = Vector2(80.5, 120)
-scale = Vector2(0.106771, 0.222222)
+scale = Vector2(0.24, 0.24)
 texture = ExtResource("21_f55q8")
 metadata/_edit_lock_ = true
 
@@ -144,19 +145,19 @@ offset_bottom = 6.0
 [node name="GameOverScreen" parent="UI" instance=ExtResource("9_fd2p0")]
 visible = false
 
+[node name="Ambient" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("13_oblus")
+volume_db = -20.0
+
 [node name="ClickSFX" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("12_j3erg")
 volume_db = 3.0
 attenuation = 0.0
 
-[node name="Ambient" type="AudioStreamPlayer" parent="."]
-stream = ExtResource("13_oblus")
-volume_db = -20.0
-autoplay = true
-
 [node name="HDDstart" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("14_jcuch")
 autoplay = true
+attenuation = 0.0
 
 [node name="BSOD" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("18_ikej3")
@@ -167,4 +168,5 @@ stream = ExtResource("20_wtp43")
 [connection signal="button_up" from="Control/PauseButton" to="." method="_on_pause_button_button_up"]
 [connection signal="pressed" from="Control/PauseButton" to="." method="_on_pause_button_pressed"]
 [connection signal="pressed" from="Control/HelpButton" to="." method="_on_help_button_pressed"]
+[connection signal="pressed" from="Control/VolumeButton" to="." method="_on_volume_button_pressed"]
 [connection signal="timeout" from="EnemySpawnTimer" to="." method="_on_enemy_spawn_timer_timeout"]

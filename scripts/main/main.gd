@@ -6,6 +6,7 @@ extends Node2D
 @export var points = 50
 
 var audio = preload("res://scripts/game/music_scene.gd")
+var music_bus = AudioServer.get_bus_index("Master")
 
 # Onready variables
 @onready var player_spawn_pos = $Player
@@ -15,7 +16,6 @@ var audio = preload("res://scripts/game/music_scene.gd")
 @onready var hud = $UI/HUD
 @onready var gos = $UI/GameOverScreen
 
-var is_music_playing = true
 var player = null
 var score := 0:
 	set(value):
@@ -25,6 +25,8 @@ var score := 0:
 
 func _ready():
 	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN)
+	$Control/VolumeButton.focus_mode = Control.FOCUS_NONE
+	
 	score = 0
 	player = get_tree().get_first_node_in_group("player")
 	assert(player != null)
@@ -95,3 +97,12 @@ func _on_help_button_pressed():
 	$ClickSFX.play()
 	$Help_Menu.show()
 	get_tree().paused = true
+
+
+func _on_volume_button_pressed() -> void:
+	$ClickSFX.play()
+	await get_tree().create_timer(0.05).timeout
+	var master_bus_index = AudioServer.get_bus_index("Master")
+	var is_muted = $Control/VolumeButton.button_pressed
+	AudioServer.set_bus_mute(master_bus_index, is_muted)
+	
